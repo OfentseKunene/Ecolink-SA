@@ -7,7 +7,7 @@ export default function Confirmation(){
         <View style = {styles.container}>
             <Text style = {styles.title}> REGISTRATION CONFIRMATION</Text>
             <Text style = {styles.subtitle}> Thank you for registering your business with EcoLinkSA</Text>
-            <Ionicons name="checkmark-circle" size={24} color="forestgreen" />
+            <Ionicons name="checkmark-circle" size={100} color="forestgreen" />
             <Text style = {styles.text}>We will keep in touch regarding your status progress via email or call! </Text>
         </View>
     );
@@ -19,13 +19,15 @@ const styles = StyleSheet.create({
       justifyContent:'center',
       paddingHorizontal: 30,
       backgroundColor: 'forest green',
-      alignItems: 'center'
+      alignItems: 'center',
+      paddingTop: 10,
     },
     title:{
         color: 'forestgreen',
         fontSize: 28,
         textAlign: 'center',
         marginBottom: 15,
+        marginTop: 5,
     },
     subtitle:{
         color: 'black',

@@ -9,23 +9,23 @@ export default function BusinessCustomer(){
             <Text style = {styles.title}> Register with EcoLink SA</Text>
             <Text style = {styles.subtitle}> What are you? </Text>
             <View style = {styles.usersContainer}>
-                <Link href = "/SupplierRegistration" asChild> 
-                    <TouchableOpacity>
+                <TouchableOpacity>
+                    <Link href = '/SupplierRegistration'> 
                         <View style = {styles.userBox}>
                             <Image source = {require('../assets/images/suppliers.png')} style = {styles.imageButton}/>
                             <Text>Supplier</Text>
                         </View>
-                    </TouchableOpacity>
-                </Link>
+                    </Link>
+                </TouchableOpacity>
 
-                <Link href = '/CustomerSignIn' asChild>
-                    <TouchableOpacity>
+                <TouchableOpacity>
+                    <Link href = '/CustomerSignIn'>
                         <View style = {styles.userBox}>
                             <Image source = {require('../assets/images/customer.jpeg')} style = {styles.imageButton}/>
                             <Text>Customer</Text>
                         </View>
-                    </TouchableOpacity>
-                </Link>
+                    </Link>
+                </TouchableOpacity>
             </View>
         </View>
     );
@@ -36,14 +36,14 @@ const styles = StyleSheet.create({
       flex:1,
       justifyContent:'center',
       paddingHorizontal: 30,
-      backgroundColor: 'forestgreen',
+      backgroundColor: 'white',
       alignItems: 'center'
     },
     title:{
       fontSize:28,
       fontWeight:'bold',
       textAlign:'center',
-      color:'black',
+      color:'forestgreen',
       marginTop: 0,
       marginBottom: 20,
     },
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 30,
         textAlign: 'center',
-        color: 'black',
+        color: 'forestgreen',
         marginTop: 20,
     },
     usersContainer:{
