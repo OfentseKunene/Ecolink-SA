@@ -8,7 +8,11 @@ export default function WelcomeScreen() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+<<<<<<< HEAD
+      router.push('/BusinessSignIn');
+=======
       router.push('/SupplierOrCustomer');
+>>>>>>> ecb65509d8157a41115632faef6080e4e9dcc115
     }, 3000);
 
     return () => clearTimeout(timer);
