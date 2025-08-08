@@ -21,6 +21,7 @@ export default function RootLayout() {
     <Stack.Screen name="HomePage" options={{title: 'Home Page'}}/>
     <Stack.Screen name="Registration" options={{title: 'Registration'}}/>
     <Stack.Screen name="Signin" options={{title: 'Sign In'}}/>
+    <Stack.Screen name = "BusinessDocuments" options={{title: 'Business Documents'}}/>
     
   </Stack>
   );
