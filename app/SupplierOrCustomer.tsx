@@ -9,7 +9,7 @@ export default function BusinessCustomer(){
             <Text style = {styles.title}> Register with EcoLinkSA</Text>
             <Text style = {styles.subtitle}> What are you? </Text>
             <View style = {styles.usersContainer}>
-                <Link href = "/BusinessSignIn" asChild> 
+                <Link href = "/SupplierRegistration" asChild> 
                     <TouchableOpacity>
                         <View style = {styles.userBox}>
                             <Image source = {require('../assets/images/suppliers.png')} style = {styles.imageButton}/>
