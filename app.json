@@ -9,14 +9,21 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show your current position."
+      }
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCkhgFcTk5hpsu00njWe3bAAQLcs6Zudrw"
+        }
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.anonymous.EcolinkSA"
     },
     "web": {
       "bundler": "metro",
@@ -37,15 +44,6 @@
     ],
     "experiments": {
       "typedRoutes": true
-    },
-     "ios": {
-      "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show your current position."
-      }
-    },
-    "android": {
-      "permissions": ["ACCESS_FINE_LOCATION"]
     }
   }
-  
 }
