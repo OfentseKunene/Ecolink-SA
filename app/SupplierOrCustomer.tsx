@@ -6,7 +6,7 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 export default function BusinessCustomer(){
     return(
         <View style = {styles.container}>
-            <Text style = {styles.title}> Register with EcoLink SA</Text>
+            <Text style = {styles.title}> Register with EcoLinkSA</Text>
             <Text style = {styles.subtitle}> What are you? </Text>
             <View style = {styles.usersContainer}>
                 <TouchableOpacity>
@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
         width: 120,
         height: 120,
         resizeMode: 'contain',
+        color: 'forestgreen',
         borderRadius: 10,
         padding: 'auto',
     },

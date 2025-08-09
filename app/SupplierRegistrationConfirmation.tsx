@@ -18,9 +18,8 @@ const styles = StyleSheet.create({
       flex:1,
       justifyContent:'center',
       paddingHorizontal: 30,
-      backgroundColor: 'forest green',
-      alignItems: 'center',
-      paddingTop: 10,
+      backgroundColor: 'white',
+      alignItems: 'center'
     },
     title:{
         color: 'forestgreen',
