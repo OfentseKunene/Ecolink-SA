@@ -6,10 +6,10 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 export default function BusinessCustomer(){
     return(
         <View style = {styles.container}>
-            <Text style = {styles.title}> Register with EcoLink SA</Text>
+            <Text style = {styles.title}> Register with EcoLinkSA</Text>
             <Text style = {styles.subtitle}> What are you? </Text>
             <View style = {styles.usersContainer}>
-                <Link href = "/SupplierRegistration" asChild> 
+                <Link href = "/BusinessSignIn" asChild> 
                     <TouchableOpacity>
                         <View style = {styles.userBox}>
                             <Image source = {require('../assets/images/suppliers.png')} style = {styles.imageButton}/>
@@ -36,14 +36,14 @@ const styles = StyleSheet.create({
       flex:1,
       justifyContent:'center',
       paddingHorizontal: 30,
-      backgroundColor: 'forestgreen',
+      backgroundColor: 'white',
       alignItems: 'center'
     },
     title:{
       fontSize:28,
       fontWeight:'bold',
       textAlign:'center',
-      color:'black',
+      color:'forestgreen',
       marginTop: 0,
       marginBottom: 20,
     },
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 30,
         textAlign: 'center',
-        color: 'black',
+        color: 'forestgreen',
         marginTop: 20,
     },
     usersContainer:{
@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
         width: 120,
         height: 120,
         resizeMode: 'contain',
+        color: 'forestgreen',
         borderRadius: 10,
         padding: 'auto',
     },

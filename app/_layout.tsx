@@ -19,17 +19,13 @@ export default function RootLayout() {
     <Stack.Screen name="account" options={{title: 'Account'}}/>
     <Stack.Screen name="ForgotPassword" options={{title: 'Forgot Password'}}/>
     <Stack.Screen name="HomePage" options={{title: 'Home Page'}}/>
-<<<<<<< HEAD
-    <Stack.Screen name="Registration" options={{title: 'Registration'}}/>
-    <Stack.Screen name="Signin" options={{title: 'Sign In'}}/>
-    <Stack.Screen name = "BusinessDocuments" options={{title: 'Business Documents'}}/>
-=======
-    <Stack.Screen name="CustomerRegistration" options={{title: 'Registration'}}/>
-    <Stack.Screen name="CustomerSignIn" options={{title: 'Sign In'}}/>
+    <Stack.Screen name="BusinessDocuments" options={{title: 'Business Documents'}}/>
+    <Stack.Screen name="CustomerRegistration" options={{title: 'Customer Registration'}}/>
+    <Stack.Screen name="CustomerSignIn" options={{title: 'Customer Sign In'}}/>
     <Stack.Screen name="SupplierOrCustomer" options={{title: 'Supplier or Customer'}}/>
-    <Stack.Screen name="SupplierRegistration" options={{title: 'Registration'}}/>
+    <Stack.Screen name="SupplierRegistration" options={{title: 'Supplier Registration'}}/>
     <Stack.Screen name="SupplierRegistrationConfirmation" options={{title: 'Registration Confirmation'}}/>
->>>>>>> ecb65509d8157a41115632faef6080e4e9dcc115
+    <Stack.Screen name="BusinessSignIn" options={{title: 'Business Sign In'}}/>
     
   </Stack>
   );

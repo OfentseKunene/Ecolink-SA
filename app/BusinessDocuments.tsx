@@ -1,7 +1,7 @@
 import * as DocumentPicker from 'expo-document-picker';
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-
 type DocumentMap ={
     [key:string]: DocumentPicker.DocumentPickerAsset | undefined;
 }
@@ -16,7 +16,7 @@ const RequiredDocuments = [
 
 export default function DocumentUploadScreen() {
     const[documents,setDocuments] = useState<DocumentMap>({});
-
+    const router = useRouter();
     const handlePick = async (key: any) => {
         try{
             const result = await DocumentPicker.getDocumentAsync({type: '*/*'});
@@ -37,7 +37,7 @@ export default function DocumentUploadScreen() {
             Alert.alert('Missing documents', 'Please upload all required documents.');
             return;
         }
-        Alert.alert('Success','All documents submitted!');
+        
     };    
     
     return(
@@ -55,9 +55,9 @@ export default function DocumentUploadScreen() {
                 </View>
             ))}
             <TouchableOpacity
-                style = {[styles.submitButton,{backgroundColor: isAllrequiredUpload ? '#007AFF' : '#ccc'}]}
-                onPress={handleSubmit}
-                disabled={!isAllrequiredUpload}
+                style = {[styles.submitButton,{backgroundColor: 'forestgreen'}]}
+                onPress={() => router.push('/SupplierRegistrationConfirmation')}
+                
             >
                 <Text style ={styles.submitText}>Submit Documents</Text>
             </TouchableOpacity>
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     submitText:{
-        color:'forestgreen',
+        color:'white',
         fontWeight:'600',
     },
 });

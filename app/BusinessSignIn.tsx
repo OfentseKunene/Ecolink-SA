@@ -53,12 +53,9 @@ import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'reac
         </TouchableOpacity>
 
         <TouchableOpacity >
-          <Link href="/Registration"><Text style={styles.createaccountText}>Create account</Text></Link>
+          <Link href="/SupplierRegistration"><Text style={styles.createaccountText}>Create account</Text></Link>
         </TouchableOpacity>
 
-        <TouchableOpacity>
-            <Link href = "/BusinessDocuments"><Text style ={styles.documentsText}>Submit Documents</Text></Link>
-        </TouchableOpacity>
       </View>
     );
    } 
