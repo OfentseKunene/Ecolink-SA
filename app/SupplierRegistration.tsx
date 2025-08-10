@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 
-export default function SupplierRegistrationScreen(){
+export default function SupplierRegistration(){
     const router = useRouter();
 
     const [businessName, setBusinessName] = useState('');

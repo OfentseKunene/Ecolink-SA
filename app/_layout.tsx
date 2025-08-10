@@ -5,6 +5,12 @@ export default function RootLayout() {
   return(
   <Stack>
     <Stack.Screen name="Welcome" options={{title: 'Welcome'}}/>
+    <Stack.Screen name="CustomerRegistration" options={{title: 'Customer Registration'}}/>
+    <Stack.Screen name="CustomerSignIn" options={{title: 'Customer Sign In'}}/>
+    <Stack.Screen name="SupplierOrCustomer" options={{title: 'Supplier or Customer'}}/>
+    <Stack.Screen name="SupplierRegistration" options={{title: 'Supplier Registration'}}/>
+    <Stack.Screen name="SupplierRegistrationConfirmation" options={{title: 'Registration Confirmation'}}/>
+    <Stack.Screen name="BusinessDocuments" options={{title: 'Business Documents'}}/>
     <Stack.Screen name="Cart" options={{title: 'Cart'}}/>
     <Stack.Screen name="Checkout" options={{title: 'Check Out'}}/>
     <Stack.Screen name="BabyBottle" options={{title: 'Biodegradable Baby Bottle'}}/>
@@ -19,13 +25,9 @@ export default function RootLayout() {
     <Stack.Screen name="account" options={{title: 'Account'}}/>
     <Stack.Screen name="ForgotPassword" options={{title: 'Forgot Password'}}/>
     <Stack.Screen name="HomePage" options={{title: 'Home Page'}}/>
-    <Stack.Screen name="BusinessDocuments" options={{title: 'Business Documents'}}/>
-    <Stack.Screen name="CustomerRegistration" options={{title: 'Customer Registration'}}/>
-    <Stack.Screen name="CustomerSignIn" options={{title: 'Customer Sign In'}}/>
-    <Stack.Screen name="SupplierOrCustomer" options={{title: 'Supplier or Customer'}}/>
-    <Stack.Screen name="SupplierRegistration" options={{title: 'Supplier Registration'}}/>
-    <Stack.Screen name="SupplierRegistrationConfirmation" options={{title: 'Registration Confirmation'}}/>
-    <Stack.Screen name="BusinessSignIn" options={{title: 'Business Sign In'}}/>
+    
+    
+    
     
   </Stack>
   );

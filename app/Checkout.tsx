@@ -279,16 +279,17 @@ if (typeof cartItems === 'string') {
           <View className="flex-2 font-bold">
             <Text style={styles.subheading}>Order Summary</Text>
               {cartItems && cartItems.length > 0 ? (
-                cartItems.map((item: any) => (
-                  <View style={styles.container}>
-                  <Text style={styles.normalText} key={item.id}>
-                     x {item.quantity} {item.name} </Text>
-                  <Text> R{item.price.toFixed(2)} </Text>
-                  </View>
-                ))
-              ) : (
-                <Text style={styles.normalText}>No items in cart</Text>
-              )}
+  cartItems.map((item: any) => (
+    <View style={styles.container} key={item.id}>
+      <Text style={styles.normalText}>
+        x {item.quantity} {item.name}
+      </Text>
+      <Text> R{item.price.toFixed(2)} </Text>
+    </View>
+  ))
+) : (
+  <Text style={styles.normalText}>No items in cart</Text>
+)}
             
             {/* <Text style={styles.normalText}>1x Moringa Powder 50g                                               R29.99</Text>
             <Text style={styles.normalText}>1x Deordorant Stick                                                      R49.99</Text>
