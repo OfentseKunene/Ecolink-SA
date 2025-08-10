@@ -1,9 +1,12 @@
 import Entypo from '@expo/vector-icons/Entypo';
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 export default function PaymentMethod() {
 const [isModalVisible, setIsModalVisible] = useState(false);
+const [inputValue, setInputValue] = useState('');
+const router = useRouter();
 
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -21,6 +24,8 @@ const [isModalVisible, setIsModalVisible] = useState(false);
         <TextInput
         placeholder='Residence Type e.g Home/work'
         editable
+        value={inputValue}
+        onChangeText={setInputValue}
         multiline
         numberOfLines={4}
         maxLength={40}

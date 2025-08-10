@@ -1,141 +1,226 @@
-import { Link } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-const logoImg = require("@/assets/images/Moringa.jpg");
-const logoImgs = require("@/assets/images/Deorderant.jpg");
-const logoImge = require("@/assets/images/babyBottle.jpg");
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+ const logoImg = require("../assets/images/nappies.jpg");
+ const logoImgs = require("../assets/images/Toothbrushes.jpg");
+ const logoImge = require("../assets/images/VitaminC.jpg");
 
-export default function App() {
-  return (
-    <ScrollView>
-    <View style={styles.container}>
-     
-      <StatusBar style="auto" />
+export default function CartScreen() {
+  const router = useRouter();
+  
+  const [cartItems, setCartItems] = useState([
+    {
+      id: '1',
+      name: 'Nappies',
+      price: 289.99,
+      quantity: 1,
+      image: require("../assets/images/nappies.jpg"), 
+    },
+    {
+      id: '2',
+      name: 'Bamboo Toothbrush',
+      price: 119.99,
+      quantity: 2,
+      image: require("../assets/images/Toothbrushes.jpg"),
+    },
+    {
+      id: '3',
+      name: 'Vitamin C ',
+      price: 89.99,
+      quantity: 1,
+      image: require("../assets/images/VitaminC.jpg"),
+    }
+  ]);
 
-      <View style={styles.card1}>
-        <Image source={logoImg} style={styles.imageStyling}/>
-        <View style={styles.rowBetween}>
-          <Text>1x Moringa Powder</Text>
-          <Text>Price: R29.99 </Text>
-        </View>
+  const increaseQuantity = (id: string) => {
+    setCartItems(prevItems =>
+      prevItems.map(item =>
+        item.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
+    );
+  };
+
+  const decreaseQuantity = (id: string) => {
+    setCartItems(prevItems =>
+      prevItems.map(item =>
+        item.id === id && item.quantity > 1
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
+    );
+  };
+
+const removeItem = (id: string) => {
+    setCartItems(prevItems => prevItems.filter(item => item.id !== id));
+  };
+
+  const total = cartItems
+    .reduce((sum, item) => sum + item.price * item.quantity, 0)
+    .toFixed(2);
+
+  const handleCheckout = () => {
+  Alert.alert("Proceeding to Checkout", `Total: R${total}`);
+  router.push({ pathname: '/Checkout', params: { total, cartItems: JSON.stringify(cartItems) } });
+};
+
+  type CartItem = {
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+    image: any;
+  };
+
+  const renderItem = ({ item }: { item: CartItem }) => (
+    <View style={styles.card}>
+      <Image source={item.image} style={styles.imageStyling} />
+
+      <View style={styles.rowBetween}>
+        <Text style={styles.itemName}>{item.name}</Text>
+        <Text>Unit: R{item.price.toFixed(2)}</Text>
       </View>
 
-      <View style={styles.card}>
-        <Image source={logoImgs} style={styles.imageStyling}/>
-        <View style={styles.rowBetween}>
-          <Text>1x Deodrant Stick</Text>
-          <Text>Price: R49.99 </Text>
-        </View>
+      <View style={styles.quantityRow}>
+        <TouchableOpacity
+          onPress={() => decreaseQuantity(item.id)}
+          style={styles.quantityButton}
+        >
+<Text style={styles.buttonText}>−</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.quantityText}>{item.quantity}</Text>
+
+        <TouchableOpacity
+          onPress={() => increaseQuantity(item.id)}
+          style={styles.quantityButton}
+        >
+          <Text style={styles.buttonText}>+</Text>
+        </TouchableOpacity>
+
+        <Text style={{ marginLeft: 'auto' }}>
+          Subtotal: R{(item.price * item.quantity).toFixed(2)}
+        </Text>
       </View>
 
-      <View style={styles.card2}>
-        <Image source={logoImge} style={styles.imageStyling}/>
-        <View style={styles.rowBetween}>
-        <Text>1x Biodegradable Baby Bottle</Text>
-        <Text>Price: R199.99 </Text>
-        </View>
-      </View>
-
-      <View style={styles.total}>
-        <Text>Total Amount:                                                             R279.97 </Text>
-      </View>
-    </View>
-    <View style={styles.container2}>
-      <TouchableOpacity style={styles.button}>
-          <Link href="/Checkout"><Text style={styles.checkout}>Proceed To Checkout</Text></Link>
+      <TouchableOpacity
+        onPress={() => removeItem(item.id)}
+        style={styles.removeButton}
+      >
+        <Text style={styles.removeButtonText}>Remove Item</Text>
       </TouchableOpacity>
     </View>
-    
-  </ScrollView>
+  );
+return (
+    <View style={styles.container}>
+      {cartItems.length === 0 ? (
+        <Text style={styles.emptyText}>Your cart is empty</Text>
+      ) : (
+        <>
+          <FlatList
+            data={cartItems}
+            keyExtractor={(item) => item.id}
+            renderItem={renderItem}
+          />
+
+          <View style={styles.totalRow}>
+            <Text style={styles.totalText}>Total:</Text>
+            <Text style={styles.totalText}>R{total}</Text>
+          </View>
+
+          <TouchableOpacity style={styles.checkoutButton} onPress={handleCheckout}>
+          <Text style={styles.checkoutText}>Proceed to Checkout</Text>
+          </TouchableOpacity>
+        </>
+      )}
+    </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
-    marginTop: 20,
-    fontSize: 70, 
-  },
-  container2: {
-    alignItems: 'center',
-    marginTop: 20,
-    fontSize: 70, 
-  },
-  card1: {
-    backgroundColor: '#ffff',
-    padding: 20,
+    flex: 1,
+    padding: 16,
   },
   card: {
-    backgroundColor: '#ffff',
-    padding: 20,
-    marginTop: 10 
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 10,
+    elevation: 3,
   },
-  card2: {
-    backgroundColor: '#ffff',
-    padding: 20,
-    marginTop: 10 
-  },
-  card3: {
-    backgroundColor: '#eeee',
-    padding: 20,
-    marginTop: 10 
-  },
-  card4: {
-    backgroundColor: '#eeee',
-    padding: 20,
-    marginTop: 10 
-  },
-  card5: {
-    backgroundColor: '#ee',
-    padding: 20,
-    marginTop: 10 
-  },
-  total: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    marginTop: 20,
-  },
-  checkoutContainer: {
-  alignItems: 'center',
-  marginTop: 20,
-  color: 'white',
-},
-button: {
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'forestgreen',
-    width: 300,
-    height: 50,
-  },
-  checkout: {
-   borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'forestgreen',
-    width: 300,
-    height: 50,
-    color: 'white'
-  },
-  
   imageStyling: {
-    padding: 10,
-    width: 60,
-    height: 60,
-    marginHorizontal: 10
-  },
-  row: {
-    padding: 10,
-    width: 60,
-    height: 60,
-    marginHorizontal: 10,
-    flexDirection: 'row',       // Arrange icon and text horizontally
-    alignItems: 'center',       // Align vertically
-    marginBottom: 20,           // Space between rows
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+    marginBottom: 10,
   },
   rowBetween: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  marginTop: 10
-},
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  itemName: {
+    fontWeight: 'bold',
+  },
+quantityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  quantityButton: {
+    backgroundColor: '#ddd',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  quantityText: {
+    marginHorizontal: 10,
+    fontSize: 16,
+  },
+  buttonText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  removeButton: {
+    marginTop: 10,
+    backgroundColor: '#ff4d4d',
+    paddingVertical: 6,
+    borderRadius: 6,
+    alignItems: 'center',
+  },
+removeButtonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+  totalRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    borderColor: '#ccc',
+    paddingVertical: 12,
+    marginTop: 10,
+  },
+  totalText: {
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+  checkoutButton: {
+    backgroundColor: '#4CAF50',
+    padding: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  checkoutText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+emptyText: {
+    fontSize: 18,
+    textAlign: 'center',
+    marginTop: 40,
+    color: '#777',
+  }
 });
+

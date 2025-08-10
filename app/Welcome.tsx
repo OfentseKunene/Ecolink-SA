@@ -8,7 +8,7 @@ export default function WelcomeScreen() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.push('/Signin');
+      router.push('/SupplierOrCustomer');
     }, 3000);
 
     return () => clearTimeout(timer);

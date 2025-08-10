@@ -74,7 +74,7 @@ export default function RegistrationScreen(){
                         onChangeText = {setConfirmPassword}
                         secureTextEntry/>
                     <TouchableOpacity onPress = {handleRegisterDetails} style = {styles.button}>
-                        <Link href="/Signin" style = {styles.buttonText}>CREATE ACCOUNT</Link>
+                        <Link href="/CustomerSignIn" style = {styles.buttonText}>CREATE ACCOUNT</Link>
                     </TouchableOpacity>
                 </View>
             </ScrollView>
