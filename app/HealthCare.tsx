@@ -31,11 +31,12 @@ export default function CatergoryPC() {
           <Text></Text>
         </View>
       <View style={styles.container}>
+        <Link href='/VitaminC'>
         <Image 
           source={require('@/assets/images/VitaminC.jpg')} 
           style={styles.image}
         />
-        
+        </Link>
         <Image 
           source={require('@/assets/images/Mixed_Herbs.jpg')} 
           style={styles.image}

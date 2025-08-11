@@ -14,12 +14,12 @@ export default function CatergoryPC() {
           source={require('@/assets/images/Bathset.jpg')} 
           style={styles.image}
         />
-        
+        <Link href="/Toothbrushes">
         <Image 
           source={require('@/assets/images/Toothbrushes.jpg')} 
           style={styles.image}
         />
-        
+        </Link>
       </View>
       <View >
         <Text style={styles.textformat}> Bath Set                                    Bamboo Toothbrushes</Text>

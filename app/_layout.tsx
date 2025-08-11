@@ -19,6 +19,13 @@ export default function RootLayout() {
     <Stack.Screen name="BabyCare" options={{title: 'Baby Care'}}/>
     <Stack.Screen name="HealthCare" options={{title: 'Health Care & Wellness'}}/>
     <Stack.Screen name="Moringa" options={{title: 'Moringa Powder'}}/>
+    <Stack.Screen name="Toothbrushes" options={{title: 'Bamboo Toothbrushes'}}/>
+    <Stack.Screen name="nappies" options={{title: 'Biodegradable Nappies'}}/>
+    <Stack.Screen name="VitaminC" options={{title: 'Vitamin C'}}/>
+    <Stack.Screen name="CharcoalToothpaste" options={{title: 'Charcoal Toothpaste'}}/>
+    <Stack.Screen name="TeethingGel" options={{title: 'Teething Gel'}}/>
+    <Stack.Screen name="Breastpads" options={{title: 'Breast Pads'}}/>
+    <Stack.Screen name="MixedHerbs" options={{title: 'Mixed Herbs'}}/>
     <Stack.Screen name="OrderPlaced" options={{title: 'Order Information'}}/>
     <Stack.Screen name="PaymentMethod" options={{title: 'Payment Details'}}/>
     <Stack.Screen name="PersonalCare" options={{title: 'Personal Care & Beauty'}}/>

@@ -11,7 +11,7 @@ export default function HomeScreen() {
   const router = useRouter();
 
   const handleSearch = () => {
-  alert(`You searched for: ${searchText}`);
+  alert('You searched for:' + searchText);
 };
 
 
@@ -29,61 +29,113 @@ export default function HomeScreen() {
 
         {/* Categories */}
         <View style={styles.categoryBlock}>
-          <Text style={styles.categoryText}>CATEGORIES</Text>
+          <Text style={styles.categoryText}>BEST SELLING PRODUCTS</Text>
 
           <View style={styles.categoryItem}>
             <Text style={styles.categoryTitle}>Health Care</Text>
             <View style={styles.Productscontainer}>
-              <Image source={require('@/assets/images/AloeVera_Serum.jpg')} style={styles.categoryImage} />
-              <Image source={require('@/assets/images/Moringa.jpg')} style={styles.categoryImage} />
-              <Image source={require('@/assets/images/Mixed_Herbs.jpg')} style={styles.categoryImage} />
-            </View>
-          </View>
 
+        <View style={styles.item}>
+        <TouchableOpacity onPress={() => router.push('/AloeVera')}>
+          <Image 
+            source={require('@/assets/images/AloeVera_Serum.jpg')} 
+            style={styles.categoryImage} 
+          />
+        </TouchableOpacity>
+        <Text style={styles.caption}>Aloe Serum</Text>
+      </View>
 
-          <View style={styles.categoryItem}>
-            <Text style={styles.categoryTitle}>PERSONAL CARE</Text>
-            <View style={styles.Productscontainer}>
-              <Image source={require('@/assets/images/CharcoalToothpaste.jpg')} style={styles.categoryImage} />
-              <Image source={require('@/assets/images/Deorderant.jpg')} style={styles.categoryImage} />
-              <Image source={require('@/assets/images/Breastpads.jpg')} style={styles.categoryImage} />
-            </View>
-          </View>
-          <View style={styles.categoryItem}>
-            <Text style={styles.categoryTitle}>BABY CARE</Text>
-            <View style={styles.Productscontainer}>
+      <View style={styles.item}>
+      <TouchableOpacity onPress={() => router.push('/Moringa')}>
+          <Image source={require('@/assets/images/Moringa.jpg')} style={styles.categoryImage} />
+        </TouchableOpacity>
+        <Text style={styles.caption}>Moringa</Text>
+        </View>
+      
+       <View style={styles.item}>
+      <TouchableOpacity onPress={() => router.push('/MixedHerbs')}>n
+          <Image source={require('@/assets/images/Mixed_Herbs.jpg')} style={styles.categoryImage} />
+      </TouchableOpacity>
+      <Text style={styles.caption}>Mixed Herbs</Text>
+        </View>
+       </View>
+</View>
+      <View style={styles.categoryItem}>
+      <Text style={styles.categoryTitle}>PERSONAL CARE</Text>
+      <View style={styles.Productscontainer}>
+
+       <View style={styles.item}>
+      <TouchableOpacity onPress={() => router.push('/CharcoalToothpaste')}>
+          <Image source={require('@/assets/images/CharcoalToothpaste.jpg')} style={styles.categoryImage} />
+      </TouchableOpacity>
+      <Text style={styles.caption}>Toothpaste</Text>
+        </View>
+      
+      <View style={styles.item}>
+        <TouchableOpacity onPress={() => router.push('/Deorderant')}>
+          <Image source={require('@/assets/images/Deorderant.jpg')} style={styles.categoryImage} />
+        </TouchableOpacity>
+        <Text style={styles.caption}>Deorderant</Text>
+        </View>
+        <View style={styles.item}>
+          <TouchableOpacity onPress={() => router.push('/Breastpads')}>
+          <Image source={require('@/assets/images/Breastpads.jpg')} style={styles.categoryImage} />
+          </TouchableOpacity>
+          <Text style={styles.caption}>Breast pads</Text>
+        </View>
+      </View>
+      <View style={styles.categoryItem}>
+        <Text style={styles.categoryTitle}>BABY CARE</Text>
+        <View style={styles.Productscontainer}>
+
+          <View style={styles.item}>
+              <TouchableOpacity onPress={() => router.push('/BabyBottle')}>
               <Image source={require('@/assets/images/babyBottle.jpg')} style={styles.categoryImage} />
+              </TouchableOpacity>
+              <Text style={styles.caption}>Baby Bottle</Text>
+          </View>
+
+          <View style={styles.item}>
+              <TouchableOpacity onPress={() => router.push('/nappies')}>
               <Image source={require('@/assets/images/nappies.jpg')} style={styles.categoryImage} />
+              </TouchableOpacity>
+              <Text style={styles.caption}>Nappies</Text>
+          </View>
+          <View style={styles.item}>
+              <TouchableOpacity onPress={() => router.push('/TeethingGel')}>
               <Image source={require('@/assets/images/TeethingGel.jpg')} style={styles.categoryImage} />
-              
+              </TouchableOpacity> 
+              <Text style={styles.caption}>Teething Gel</Text>
+              </View>  
+          </View>
             </View>
           </View>
         </View>
-      </ScrollView>
-
+        </ScrollView>
+      
       {/* Bottom navigation buttons */}
       <View style={styles.bottomButtons}>
         <TouchableOpacity style={styles.iconButton}>
           <Text style={styles.icon}><FontAwesome name="home" size={24} color="forestgreen" />
-</Text>
+        </Text>
           <Text style={styles.label}>Home</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.iconButton}>
           <Link href="/Categories"><Text style={styles.icon}><MaterialIcons name="category" size={24} color="forestgreen" />
-</Text></Link>
+        </Text></Link>
           <Text style={styles.label}>Categories</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.iconButton} >
           <Link href="/Cart"><Text style={styles.icon}><Entypo name="shopping-cart" size={24} color="forestgreen" />
-</Text></Link>
+        </Text></Link>
           <Text style={styles.label}>Cart</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.iconButton}>
           <Link href="/account"><Text style={styles.icon}><MaterialCommunityIcons name="account" size={24} color="forestgreen" />
-</Text></Link>
+          </Text></Link>
           <Text style={styles.label}>Account</Text>
         </TouchableOpacity>
       </View>
@@ -175,4 +227,16 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     marginBottom: 5,
   }, 
+  item: {
+  alignItems: 'center',
+  marginHorizontal: 10,
+},
+
+caption: {
+  marginTop: 5,
+  fontSize: 14,
+  textAlign: 'center',
+  color: '#333',
+},
+
 });
