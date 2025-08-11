@@ -41,32 +41,32 @@ const Stack = createNativeStackNavigator();
         <Text style={styles.card2}>Account Details</Text>
         </TouchableOpacity>
         </View>
-        <Divider />
+        <View style={{ height: 1, backgroundColor: '#e0e0e0', marginVertical: 10 }} />
         <TouchableOpacity style={styles.item} onPress = {() => navigation.navigate('Order History')}>
         <FontAwesome name="history" size = {30} color = "forestgreen" />
         <Text style={styles.card2}>Order History</Text>
         </TouchableOpacity>
-        <Divider />
+        <View style={{ height: 1, backgroundColor: '#e0e0e0', marginVertical: 10 }} />
         <TouchableOpacity style={styles.item} onPress = {() => navigation.navigate('Returns')}>
         <FontAwesome name="reply" size = {30} color = "forestgreen" />
         <Text style={styles.card2}>Returns</Text>
         </TouchableOpacity>
-        <Divider />
+        <View style={{ height: 1, backgroundColor: '#e0e0e0', marginVertical: 10 }} />
         <TouchableOpacity style={styles.item} onPress = {() => navigation.navigate('My Rewards')}>
         <FontAwesome name="gift" size = {30} color = "forestgreen" />
         <Text style={styles.card2}>My Rewards</Text>
         </TouchableOpacity>
-         <Divider />
+         <View style={{ height: 1, backgroundColor: '#e0e0e0', marginVertical: 10 }} />
         <TouchableOpacity style={styles.item} onPress = {() => navigation.navigate('Settings')}>
         <FontAwesome name="cog" size = {30} color = "forestgreen" />
         <Text style={styles.card2}>Settings</Text>
         </TouchableOpacity>
-        <Divider />
+        <View style={{ height: 1, backgroundColor: '#e0e0e0', marginVertical: 10 }} />
         <TouchableOpacity style={styles.item} onPress = {() => navigation.navigate('Help and Support')}>
         <FontAwesome name="question" size = {30} color = "forestgreen" />
         <Text style={styles.card2}>Help</Text>
         </TouchableOpacity>
-        <Divider />
+        <View style={{ height: 1, backgroundColor: '#e0e0e0', marginVertical: 10 }} />
         <TouchableOpacity style={styles.item} onPress = {() => handleLogout(navigation)}>
         <FontAwesome name="sign-out" size = {30} color = "forestgreen" />
         <Text style={styles.card2}>LogOut</Text>
@@ -91,24 +91,24 @@ const Divider = () => (
   />
 );
 const UserDetailsScreen = () => {
-  const user = {
-    name: 'Ofentse',
-    surname: 'Kunene',
-    email: 'ofentsekunene222@gmail.com',
-  };
+const user = {
+name: 'Ofentse',
+surname: 'Kunene',
+email: 'ofentsekunene222@gmail.com'
+};
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.heading}>Account Details</Text>
-      <Text style={styles.detail}>Name: {user.name}</Text>
-      <Text style={styles.detail}>Surname: {user.surname}</Text>
-      <Text style={styles.detail}>Email: {user.email}</Text>
-
-      <View style={styles.buttonContainer}>
-        <Button title="Add Another Account" onPress={() => {}}></Button>
-      </View>
-    </View>
-  );
+return (
+<View style={styles.container}>
+    <View>
+<Text style={styles.heading}>Account Details</Text>
+<Text style={styles.detail}>Name: {user.name}</Text>
+<Text style={styles.detail}>Surname: {user.surname}</Text>
+<Text style={styles.detail}>Email: {user.email}</Text>
+    </View>
+<View style={styles.buttonContainer}>
+<Button color={'forestgreen'} title="Add Another Account" onPress={() => {}}></Button>
+</View>
+</View> );
 };
 
 const OrderHistoryScreen = () => {

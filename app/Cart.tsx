@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
  const logoImg = require("../assets/images/nappies.jpg");
  const logoImgs = require("../assets/images/Toothbrushes.jpg");
  const logoImge = require("../assets/images/VitaminC.jpg");
@@ -60,8 +60,7 @@ const removeItem = (id: string) => {
     .reduce((sum, item) => sum + item.price * item.quantity, 0)
     .toFixed(2);
 
-  const handleCheckout = () => {
-  Alert.alert("Proceeding to Checkout", `Total: R${total}`);
+  const handleCheckout = () => { 
   router.push({ pathname: '/Checkout', params: { total, cartItems: JSON.stringify(cartItems) } });
 };
 
