@@ -1,8 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import { useRouter } from 'expo-router';
+import React, { useEffect } from 'react';
+
 import { StyleSheet, Text, View } from 'react-native';
 
 export default function Confirmation(){
+    const router = useRouter();
+    useEffect(() => {
+        const timer = setTimeout(() => {
+          router.push('/Tracking');
+        }, 3000);
+    
+        return () => clearTimeout(timer);
+      }, [router]);
     return(
         <View style = {styles.container}>
             <Text style = {styles.title}> REGISTRATION CONFIRMATION</Text>

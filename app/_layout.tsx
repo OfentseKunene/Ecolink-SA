@@ -1,7 +1,26 @@
-import { Stack } from "expo-router";
+import * as Linking from "expo-linking";
+import { Stack, useRouter } from "expo-router";
+import { useEffect } from "react";
 import './globals.css';
 
 export default function RootLayout() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleDeepLink = (event: Linking.EventType) => {
+      const url = event.url;
+      if(url.includes("reset-password")){
+        router.push("/ResetPasswordPage")
+      }
+    };
+
+    const subscription = Linking.addEventListener("url", handleDeepLink);
+
+    return () => {
+      subscription.remove();
+    };
+  },[]);
+
   return(
   <Stack>
     <Stack.Screen name="Welcome" options={{title: 'Welcome'}}/>
@@ -25,8 +44,10 @@ export default function RootLayout() {
     <Stack.Screen name="SupplierOrCustomer" options={{title: 'Supplier or Customer'}}/>
     <Stack.Screen name="SupplierRegistration" options={{title: 'Supplier Registration'}}/>
     <Stack.Screen name="SupplierRegistrationConfirmation" options={{title: 'Registration Confirmation'}}/>
-    <Stack.Screen name="BusinessSignIn" options={{title: 'Business Sign In'}}/>
-    
+    <Stack.Screen name="BusinessSign" options={{title: 'Business Sign In'}}/>
+    <Stack.Screen name = "Tracking" options={{title: 'Tracking'}}/>
+    <Stack.Screen name = "ResetPasswordPage" options={{title: 'Reset Password'}}/>
+
   </Stack>
   );
 }
