@@ -29,7 +29,7 @@ export default function RegistrationScreen(){
             password: password,
             options: {
                 data: {full_name: username},
-                emailRedirectTo: "ecolinksa://auth/callback"
+                emailRedirectTo: "ecolinksa://auth/callback",
             },
         });
 

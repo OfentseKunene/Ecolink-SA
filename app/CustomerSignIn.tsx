@@ -18,6 +18,7 @@ export default function SignIn() {
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
+      
     });
 
     if (error) {
@@ -25,7 +26,7 @@ export default function SignIn() {
       return;
     }
 
-    // Success → navigate to homepage
+    
     router.push('/HomePage');
   };
 

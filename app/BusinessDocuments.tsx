@@ -29,6 +29,8 @@ export default function DocumentUploadScreen() {
             console.error(err);
             Alert.alert('Error','Failed to pick document');
         }
+        
+
     };
 
     const isAllrequiredUpload = RequiredDocuments.every(doc => documents[doc.key]);
