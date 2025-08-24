@@ -24,8 +24,7 @@ export default function HomeScreen() {
           value={searchText}
           onChangeText={setSearchText}
         />
-
-        <View style={styles.categoryBlock}>
+    <View style={styles.categoryBlock}>
           <Text style={styles.categoryText}>BEST SELLING PRODUCTS</Text>
 
           <View style={styles.categoryItem}>

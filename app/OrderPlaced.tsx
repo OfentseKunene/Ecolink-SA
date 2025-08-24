@@ -42,9 +42,7 @@ if (error) {
 } else {
   console.log("Latest order:", latestOrder);
   setOrders(latestOrder); 
-}
-
-  }
+}};
 
   fetchOrders();}, []);
 
