@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 type Props = {
-  label: string;
+  label: React.ReactNode;
   selected: boolean;
   onPress: () => void;
 };

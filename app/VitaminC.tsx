@@ -24,7 +24,7 @@ export default function ProductDetails(){
         weight: 'kg',
         price: 169.99,
         grade: 'A+',
-        image: '@/assets/images/VitaminC.jpg',
+        image: '../../assets/images/VitaminC.jpg',
     };
     
 

@@ -6,7 +6,8 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 export default function BusinessCustomer(){
     return(
         <View style = {styles.container}>
-            <Text style = {styles.title}> Register with EcoLinkSA</Text>
+            <Text style = {styles.title}> Register with</Text>
+            <Text style = {styles.title}>Ec🍀LinkSA</Text>
             <Text style = {styles.subtitle}> What are you? </Text>
             <View style = {styles.usersContainer}>
                <Link href='/SupplierRegistration' asChild>

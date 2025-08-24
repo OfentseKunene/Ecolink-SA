@@ -11,9 +11,7 @@ export default function HomeScreen() {
   const router = useRouter();
 
   const handleSearch = () => {
-  alert('You searched for:' + searchText);
-};
-
+  alert('You searched for:' + searchText);};
 
   return (
     <View style={styles.container}>
@@ -27,12 +25,11 @@ export default function HomeScreen() {
           onChangeText={setSearchText}
         />
 
-        {/* Categories */}
         <View style={styles.categoryBlock}>
           <Text style={styles.categoryText}>BEST SELLING PRODUCTS</Text>
 
           <View style={styles.categoryItem}>
-            <Text style={styles.categoryTitle}>Health Care</Text>
+            <Text style={styles.categoryTitle}>HEALTH CARE</Text>
             <View style={styles.Productscontainer}>
 
         <View style={styles.item}>
@@ -85,6 +82,7 @@ export default function HomeScreen() {
         </View>
       </View>
       <View style={styles.categoryItem}>
+        <Text></Text>
         <Text style={styles.categoryTitle}>BABY CARE</Text>
         <View style={styles.Productscontainer}>
 
@@ -113,7 +111,7 @@ export default function HomeScreen() {
         </View>
         </ScrollView>
       
-      {/* Bottom navigation buttons */}
+
       <View style={styles.bottomButtons}>
         <TouchableOpacity style={styles.iconButton}>
           <Text style={styles.icon}><FontAwesome name="home" size={24} color="forestgreen" />

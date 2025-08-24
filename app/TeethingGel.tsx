@@ -23,7 +23,7 @@ export default function ProductDetails(){
     weight: '30ml',
     price: 79.99,
     grade: 'A',
-    image: '@/assets/images/TeethingGel.jpg',
+    image: '../assets/images/TeethingGel.jpg',
     };
     
 

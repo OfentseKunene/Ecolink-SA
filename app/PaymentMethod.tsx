@@ -1,14 +1,58 @@
-import Entypo from '@expo/vector-icons/Entypo';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
-
+import RadioButton from './RadioButton';
 
 export default function PaymentMethod() {
+
+  const [Payment, setPayment] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
   const handleButtonClick = () => {
     setIsModalVisible(true);
+  
   };
+  const handleConfirm = () => {
+  router.push({
+    pathname: './Checkout',
+    params: {
+      selectedValue,instructions,
+      AddressDetails: address,
+      PaymentDetails: JSON.stringify(PaymentDetails),
+      total: total,
+      cartItems: cartItems
+    },
+  });
+};
+
+const {selectedValue,instructions, address, total, cartItems } = useLocalSearchParams();
+
+
+  const [value, setValue] = useState(false);
+  
+    const options = [
+      { label: <FontAwesome6 name="cc-visa" size={50} color="forestgreen" />, value: 'A' },
+      { label: <FontAwesome6 name="cc-mastercard" size={50} color="forestgreen" />, value: 'B' },
+    ];
+  const [selectedValues, setSelectedValue] = useState('');
+
+  let cards = ''
+
+    if(selectedValues == 'A'){
+    cards = 'Visa'
+  }
+  else if(selectedValues == 'B'){
+    cards = 'Mastercard'
+  }
+
+  const [Name, setName] = useState('')
+  const [CardNumber, setCardNumber] = useState('')
+  const [CVV, setCVV] = useState('')
+  const [ExpiryDate, setExpiryDate] = useState('')
+
+const PaymentDetails = `${Name}, ${CardNumber}, ${CVV}, ${ExpiryDate}, ${cards}`;
+
+
 
   const handleCloseModal = () => {
     setIsModalVisible(false);
@@ -22,25 +66,22 @@ export default function PaymentMethod() {
   return (
     <View className="Flex-1 justify-center">
       <View style={styles.container}>
-        <TouchableOpacity
-          style={[
-          styles.buttonDelivery,
-          isPressed ? styles.buttonPressed : styles.buttonDelivery,
-          ]}
-          onPress={handlePress}>
-          <Text style={[styles.buttonStyleText, isPressed && styles.textPressed]}>
-           {isPressed ? <FontAwesome6 name="cc-visa" size={50} color="forestgreen" /> : <FontAwesome6 name="cc-visa" size={50} color="forestgreen" />}
-           </Text>
-           </TouchableOpacity>
-        <TouchableOpacity style={styles.buttonDelivery}>
-          <FontAwesome6 name="cc-mastercard" size={50} color="forestgreen" />
-        </TouchableOpacity>
+        {options.map((option) => (
+          <RadioButton
+            key={option.value}
+            label={option.label}
+            selected={selectedValues === option.value}
+            onPress={() => setSelectedValue(option.value)}
+            />
+         ))}
       </View>
       <Text></Text>
       <View style={styles.container2}>
         <TextInput
         placeholder='Name On Card'
         editable
+        value={Name}
+        onChangeText={setName}
         multiline
         numberOfLines={4}
         maxLength={40}
@@ -52,6 +93,8 @@ export default function PaymentMethod() {
         <TextInput
         placeholder='Card Number'
         editable
+        value={CardNumber}
+        onChangeText={setCardNumber}
         multiline
         numberOfLines={4}
         maxLength={40}
@@ -63,6 +106,8 @@ export default function PaymentMethod() {
         <TextInput
         placeholder='CVV'
         editable
+        value={CVV}
+        onChangeText={setCVV}
         multiline
         numberOfLines={4}
         maxLength={40}
@@ -71,6 +116,8 @@ export default function PaymentMethod() {
         <TextInput
         placeholder='Expiray Date'
         editable
+        value={ExpiryDate}
+        onChangeText={setExpiryDate}
         multiline
         numberOfLines={4}
         maxLength={40}
@@ -79,7 +126,10 @@ export default function PaymentMethod() {
        <View>
         <Text></Text>
        </View>
-         <TouchableOpacity onPress={handleButtonClick} style={styles.button}>
+         <TouchableOpacity onPress={() => {
+    handleButtonClick();  
+    handleConfirm();      
+  }}  style={styles.button}>
         <Text style={styles.buttonStyleTextConfirm}>Add Payment Details</Text>
       </TouchableOpacity>
 
@@ -93,9 +143,9 @@ export default function PaymentMethod() {
             <Text>Payment Details Added</Text>
             <Text></Text>
             
-            <TouchableOpacity onPress={handleCloseModal} style={styles.button}>
-              <Entypo name="thumbs-up" size={24} color="black" />
-            </TouchableOpacity>
+            {/* <TouchableOpacity style={styles.button} onPress={handleCloseModal}>
+              <Entypo name="thumbs-up" size={24} color="white" />
+            </TouchableOpacity> */}
             
           </View>
         </View>
@@ -199,3 +249,7 @@ const styles = StyleSheet.create({
     borderRadius: 10
   },
 });
+function geocodeAddress(PaymentDetails: string) {
+  throw new Error('Function not implemented.');
+}
+

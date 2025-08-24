@@ -1,39 +1,46 @@
+import { supabase } from '@/supabaseClient';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRoute } from '@react-navigation/native';
 import * as Location from 'expo-location';
-import { Link, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Dimensions, PermissionsAndroid, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, PermissionsAndroid, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import MapView, { Marker, Region } from 'react-native-maps';
+import handleAddressSearch from './AddressBar';
 import RadioButton from './RadioButton';
 
-
-
 export default function Checkout() {
+
   const [location, setLocation] = useState<Location.LocationObject | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [address, setAddress] = useState('');
+  
   const mapRef = useRef<MapView>(null);
   const router = useRouter();
 
+  const searchParams = useLocalSearchParams();
 
-  type RouteParams = {
-    total: number;
-    cartItems: any[];
-  };
+  const {AddressDetails } = useLocalSearchParams();
+  const addressAsString = Array.isArray(AddressDetails)
+  ? AddressDetails[0]
+  : AddressDetails ?? '';
 
-  const route = useRoute();
-   let { total, cartItems } = (route.params as RouteParams) || { total: 0, cartItems: [] };
-if (typeof cartItems === 'string') {
-  try {
-    cartItems = JSON.parse(cartItems);
-  } catch {
-    cartItems = [];
+const [address, setAddress] = useState(addressAsString);
+  useEffect(() => {
+  if (!address && addressAsString) {
+    handleAddressSearch(addressAsString, setRegion, setAddress);
   }
-}
+}, [addressAsString]);
+
+  type RouteParams = { total: number; cartItems: any[]; }; const route = useRoute(); 
+  let { total, cartItems } = (route.params as RouteParams) || { total: 0, cartItems: [] }; 
+  if (typeof cartItems === 'string') 
+    { try 
+      { cartItems = JSON.parse(cartItems); } 
+  catch 
+  { cartItems = []; } } 
   const { width, height } = Dimensions.get('window');
 
   const GOOGLE_API_KEY = 'AIzaSyCkhgFcTk5hpsu00njWe3bAAQLcs6Zudrw';
@@ -62,25 +69,100 @@ if (typeof cartItems === 'string') {
     setIsPressed(!isPressed);
   };
 
-  
-  const [selectedValue, setSelectedValue] = useState('A');
+  const DateNow = new Date();
+  const random = Math.random();
+
+  const handleAddressPage = () => {
+  router.push({
+  pathname: './DeliveryAddress',
+  params: { total, cartItems: JSON.stringify(cartItems) }
+});
+};
+
+
+const handlePaymentPage = () => {
+  router.push({
+  pathname: './PaymentMethod',
+  params: {selectedValue,instructions,PaymentDetails,address, total, cartItems: JSON.stringify(cartItems) }
+});
+};
+
+const {PaymentDetails } = useLocalSearchParams();
+
+const passedInstructions = Array.isArray(searchParams.instructions)
+  ? searchParams.instructions[0]
+  : searchParams.instructions ?? '';
+
+const passedValue = Array.isArray(searchParams.selectedValue)
+  ? searchParams.selectedValue[0]
+  : searchParams.selectedValue ?? '';
+
+
+
+const [instructions, setInstructions] = useState(passedInstructions ?? '');
+
+const handleSubmit = async () => {
+    if (PaymentDetails && Object.keys(PaymentDetails).length > 0)
+ {
+  try {
+    
+    const { data: { session } } = await supabase.auth.getSession();
+
+    if (!session) {
+      console.log('No session! User must sign in.');
+      Alert.alert('Please log in to place an order.');
+      return;
+    }
+
+    const user_id = session.user.id;
+
+    const newOrder = {
+      Date: DateNow,
+      Delivery_Method: selectedValue,
+      Delivery_Instructions: instructions,
+      Delivery_Address: address,
+      Total: total,
+      Payment_Details: PaymentDetails,
+      user_id: user_id, 
+    };
+
+    const { data, error } = await supabase
+      .from('Orders')
+      .insert([newOrder]);
+
+    if (error) {
+      console.error('Error inserting order:', error);
+      Alert.alert('Error', error.message);
+    } else {
+      console.log('Order successfully placed:', data);
+      Alert.alert('Success!', 'Your order has been placed.');
+    }
+
+  } catch (error) {
+    console.error('Unexpected error:', error);
+    Alert.alert('Error', 'An unexpected error occurred.');
+  }
+  return;}
+}
+ 
+  const [selectedValue, setSelectedValue] = useState(passedValue ?? 'Standard');
 
   
   const [value, setValue] = useState(false);
 
   const options = [
-    { label: 'Standard Delivery: 3-5 Business Days', value: 'A' },
-    { label: 'Priority: Same Day Delivery +R35', value: 'B' },
+    { label: 'Standard Delivery: 3-5 Business Days', value: 'Standard' },
+    { label: 'Priority: Same Day Delivery +R35', value: 'Priority' },
   ];
 
   let DeliveryFee;
   let Subtotal = 0;
   let discount =0;
 
-  if(selectedValue == 'A'){
+  if(selectedValue == 'Standard'){
     DeliveryFee = 80.00
   }
-  else if(selectedValue == 'B'){
+  else if(selectedValue == 'Priority'){
     DeliveryFee = 115.00
   }
 
@@ -97,72 +179,79 @@ if (typeof cartItems === 'string') {
     discount = 20
   }
 
-  
+useEffect(() => {
+  const fetchLocation = async () => {
+    if (addressAsString) {
+      await handleAddressSearch(addressAsString, setRegion, setAddress);
+      setLoading(false);
+      return;
+    }
 
-  useEffect(() => {
-    (async () => {
-      let { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        console.error('Permission to access location was denied');
-        setLoading(false);
-        return;
-      }
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== 'granted') {
+      console.error('Permission to access location was denied');
+      setLoading(false);
+      return;
+    }
 
-       try {
-      let location = await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.Highest,
-    });
-
-
-    console.log('Location:', location);
-  } catch (e) {
-    console.log('Error getting location:', e);
-  }
-
-      const loc = await Location.getCurrentPositionAsync({});
-      setLocation(loc);
-
+    try {
+      const loc = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Highest,
+      });
       setLocation(loc);
       const { latitude, longitude } = loc.coords;
 
-      setRegion({
-        latitude: loc.coords.latitude,
-        longitude: loc.coords.longitude,
+      const region = {
+        latitude,
+        longitude,
         latitudeDelta: 0.01,
         longitudeDelta: 0.01,
-      });
-      try {
+      };
+
+      setRegion(region);
+
       const geocode = await Location.reverseGeocodeAsync({
-        latitude: loc.coords.latitude,
-        longitude: loc.coords.longitude,
+        latitude,
+        longitude,
       });
-      if (!geocode) return;
+
       if (
-          geocode &&
-          Array.isArray(geocode) &&
-          geocode.length > 0 &&
-          typeof geocode[0] === 'object' &&
-          geocode[0] !== null
-        ) {
-          const g = geocode[0];
-          const addressParts = [
-            g && typeof g.name === 'string' ? g.name : '',
-            g && typeof g.street === 'string' ? g.street : '',
-            g && typeof g.city === 'string' ? g.city : '',
-            g && typeof g.region === 'string' ? g.region : '',
-            g && typeof g.country === 'string' ? g.country : '',
-          ].filter(val => val && val.length > 0);
-          setAddress(addressParts.length > 0 ? addressParts.join(', ') : 'Address not found');
-        } else {
-          setAddress('Address not found');
-        }
-            } catch (error) {
-              setAddress('Error getting address');
-        }
-      
-      setLoading(false);
-    })();
-  }, []);
+        geocode &&
+        Array.isArray(geocode) &&
+        geocode.length > 0 &&
+        typeof geocode[0] === 'object' &&
+        geocode[0] !== null
+      ) {
+        const g = geocode[0];
+        const addressParts = [
+          g.name,
+          g.street,
+          g.city,
+          g.region,
+          g.country,
+        ].filter(Boolean);
+
+        setAddress(addressParts.length > 0 ? addressParts.join(', ') : 'Address not found');
+      } else {
+        setAddress('Address not found');
+      }
+    } catch (e) {
+      console.error('Error getting location:', e);
+      setAddress('Error getting location');
+    }
+
+    setLoading(false);
+  };
+
+  fetchLocation();
+}, [addressAsString]);
+
+
+  useEffect(() => {
+    if (region && mapRef.current) {
+      mapRef.current.animateToRegion(region, 1000);
+    }
+  }, [region]);
 
   if (loading || !region) {
     return (
@@ -172,6 +261,17 @@ if (typeof cartItems === 'string') {
     );
 
   }
+
+const handleOrderPlaced = () => {
+  if (PaymentDetails && Object.keys(PaymentDetails).length > 0)
+ {
+    router.push({ pathname: '/OrderPlaced' });
+    return;
+  }
+
+  Alert.alert('Please add payment details to proceed.');
+};
+
 
   return ( 
     
@@ -209,7 +309,7 @@ if (typeof cartItems === 'string') {
                     geocode[0] !== null
                   ) {
                     const g = geocode[0];
-                    // Build address parts, always as strings, and always as an array
+
                     const addressParts = [
                       g && typeof g.name === 'string' ? g.name : '',
                       g && typeof g.street === 'string' ? g.street : '',
@@ -237,11 +337,14 @@ if (typeof cartItems === 'string') {
           {address ? `${address}` : 'Move the marker to select an address'}
         </Text>
       </View>
-          <View>
-            <TouchableOpacity style={styles.clearButton}>
-              <Link href="/DeliveryAddress" style={styles.clearButtonTextStyle}>Delivery Address                                          <AntDesign name="right" size={24} color="black" /></Link>
+          
+            <TouchableOpacity onPress={handleAddressPage} style={styles.clearButton}>
+              <View style={styles.container}>
+              <Text style={styles.clearButtonTextStyle}>Delivery Address</Text>
+                <Text><AntDesign name="right" size={24} color="black" /></Text>
+                 </View>
            </TouchableOpacity>
-          </View>
+         
          
           <View className="flex-2">
             <Text></Text>
@@ -252,8 +355,8 @@ if (typeof cartItems === 'string') {
             <TextInput
               editable
               multiline
-              value={inputValue}
-              onChangeText={setInputValue}
+              value={instructions}
+              onChangeText={setInstructions}
               numberOfLines={4}
               maxLength={40}
               style={styles.textInput} />
@@ -279,17 +382,17 @@ if (typeof cartItems === 'string') {
           <View className="flex-2 font-bold">
             <Text style={styles.subheading}>Order Summary</Text>
               {cartItems && cartItems.length > 0 ? (
-  cartItems.map((item: any) => (
-    <View style={styles.container} key={item.id}>
-      <Text style={styles.normalText}>
-        x {item.quantity} {item.name}
-      </Text>
-      <Text> R{item.price.toFixed(2)} </Text>
-    </View>
-  ))
-) : (
-  <Text style={styles.normalText}>No items in cart</Text>
-)}
+        cartItems.map((item: any) => (
+          <View style={styles.container} key={item.id}>
+            <Text style={styles.normalText}>
+              x {item.quantity} {item.name}
+            </Text>
+            <Text> R{item.price.toFixed(2)} </Text>
+          </View>
+            ))
+          ) : (
+            <Text style={styles.normalText}>No items in cart</Text>
+          )}
             
             {/* <Text style={styles.normalText}>1x Moringa Powder 50g                                               R29.99</Text>
             <Text style={styles.normalText}>1x Deordorant Stick                                                      R49.99</Text>
@@ -321,24 +424,34 @@ if (typeof cartItems === 'string') {
 
             <View style={styles.container}>
               <Text style={styles.subheading}>Total</Text>
-              {selectedValue == 'A' && (
+              {selectedValue == 'Standard' && (
               <Text style={styles.subheading}>{Subtotal +80}</Text>
                ) }
-               {selectedValue == 'B' && (
+               {selectedValue == 'Priority' && (
               <Text style={styles.subheading}>{Subtotal +115}</Text>
                ) }
             </View>
             
-            <TouchableOpacity style={styles.clearButton}>
-              <Link href="/PaymentMethod" style={styles.clearButtonTextStyle}>Payment Details                                         <AntDesign name="right" size={24} color="black" /></Link>
+            <TouchableOpacity onPress={handlePaymentPage} style={styles.clearButton}>
+              <View style={styles.container}>  
+              <Text style={styles.clearButtonTextStyle}>Payment Details </Text>
+                <Text>
+              <AntDesign name="right" size={24} color="black" /></Text>
+               </View>
            </TouchableOpacity>
+          
           </View>
           <View>
             <Text></Text>
           </View>
           <View style={styles.container2} >
-            <TouchableOpacity style={styles.button}
-              onPress={() => router.push({ pathname: '/OrderPlaced', params: { data: inputValue } })}>
+           <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => {
+                      handleSubmit(); 
+                      handleOrderPlaced();
+                    }}
+                  >
                 <Text style={styles.buttonStyleTextConfirm}>Confirm Payment</Text>
             </TouchableOpacity>
           </View>
@@ -490,4 +603,3 @@ const styles = StyleSheet.create({
 function getAddressFromCoords(lat: any, lng: any) {
   throw new Error('Function not implemented.');
 }
-

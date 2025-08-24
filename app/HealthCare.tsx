@@ -33,7 +33,7 @@ export default function CatergoryPC() {
       <View style={styles.container}>
         <Link href='/VitaminC'>
         <Image 
-          source={require('@/assets/images/VitaminC.jpg')} 
+          source={require('../assets/images/VitaminC.jpg')} 
           style={styles.image}
         />
         </Link>

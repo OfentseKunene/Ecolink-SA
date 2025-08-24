@@ -39,7 +39,7 @@ export default function CategoryPC() {
       <View style={styles.clearButton}>
       <Link href="/BabyCare">
           <Text style={styles.clearButtonTextStyle}>
-            Baby Care
+            Baby Care    
             {'                                                     '}
             <AntDesign name="right" size={24} color="black" />
           </Text>

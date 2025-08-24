@@ -11,12 +11,12 @@ export default function CatergoryPC() {
         </View>
       <View style={styles.container}>
         <Image 
-          source={require('@/assets/images/Bathset.jpg')} 
+          source={require('../assets/images/Bathset.jpg')} 
           style={styles.image}
         />
         <Link href="/Toothbrushes">
         <Image 
-          source={require('@/assets/images/Toothbrushes.jpg')} 
+          source={require('../assets/images/Toothbrushes.jpg')} 
           style={styles.image}
         />
         </Link>
@@ -32,12 +32,12 @@ export default function CatergoryPC() {
       <View style={styles.container}>
       
         <Image 
-          source={require('@/assets/images/Biodegradable_pads.jpg')} 
+          source={require('../assets/images/Biodegradable_pads.jpg')} 
           style={styles.image}
         />
       
         <Image 
-          source={require('@/assets/images/Hairbrushes.jpg')} 
+          source={require('../assets/images/Hairbrushes.jpg')} 
           style={styles.image}
         />
       </View>
@@ -52,12 +52,12 @@ export default function CatergoryPC() {
       <View style={styles.container}>
         <Link href="/Deorderant">
         <Image 
-          source={require('@/assets/images/Deorderant.jpg')} 
+          source={require('../assets/images/Deorderant.jpg')} 
           style={styles.image}
         />
         </Link>
         <Image 
-          source={require('@/assets/images/Breastpads.jpg')} 
+          source={require('../assets/images/Breastpads.jpg')} 
           style={styles.image}
         />
       </View>

@@ -61,7 +61,8 @@ const removeItem = (id: string) => {
     .toFixed(2);
 
   const handleCheckout = () => { 
-  router.push({ pathname: '/Checkout', params: { total, cartItems: JSON.stringify(cartItems) } });
+  router.push({ pathname: '/Checkout', 
+    params: { total, cartItems: JSON.stringify(cartItems) } });
 };
 
   type CartItem = {

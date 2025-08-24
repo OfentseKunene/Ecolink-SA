@@ -19,7 +19,7 @@ export default function DocumentUploadScreen() {
     const router = useRouter();
     const handlePick = async (key: any) => {
         try{
-            const result = await DocumentPicker.getDocumentAsync({type: '*/*'});
+            const result = await DocumentPicker.getDocumentAsync({type: '/'});
             if(result.assets && result.assets.length > 0) {
                 setDocuments(prev => ({...prev,[key]: result}));
             }else{
@@ -29,6 +29,8 @@ export default function DocumentUploadScreen() {
             console.error(err);
             Alert.alert('Error','Failed to pick document');
         }
+        router.push('/Welcome');
+
     };
 
     const isAllrequiredUpload = RequiredDocuments.every(doc => documents[doc.key]);

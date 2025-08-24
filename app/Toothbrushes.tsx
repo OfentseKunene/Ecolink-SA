@@ -23,7 +23,7 @@ export default function ProductDetails(){
         weight: 'kg',
         price: 40.00,
         grade: 'B+',
-        image: '@/assets/images/Toothbrushes.jpg',
+        image: '../assets/images/Toothbrushes.jpg',
     };
     
 
@@ -34,7 +34,7 @@ export default function ProductDetails(){
               <Link href="/Cart"><Entypo name="shopping-cart" size={35} color="forestgreen" /></Link>
             </View>
             
-            <Image source = {require('@/assets/images/Toothbrushes.jpg')} style = {styles.image}/>
+            <Image source = {require('../assets/images/Toothbrushes.jpg')} style = {styles.image}/>
             <Text style = {styles.name} > {Toothbrushes.name}</Text>
             <Text style = {styles.description1} > {Toothbrushes.description1}</Text>
             <Text style = {styles.description2} > {Toothbrushes.description2}</Text>

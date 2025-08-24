@@ -1,12 +1,26 @@
-import Entypo from '@expo/vector-icons/Entypo';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
+
 export default function PaymentMethod() {
 const [isModalVisible, setIsModalVisible] = useState(false);
-const [inputValue, setInputValue] = useState('');
+
+const [Address, setAddress] = useState('')
 const router = useRouter();
+
+const handleConfirm = () => {
+  router.push({
+  pathname: './Checkout',
+  params: {
+    AddressDetails: fullAddress,
+    total: total,
+    cartItems: cartItems
+  },
+});
+};
+
+  const {total, cartItems } = useLocalSearchParams();
 
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -16,29 +30,30 @@ const router = useRouter();
     setIsModalVisible(false);
   };
 
+  const [StreetNumber, setStreetNumber] = useState('')
+    const [Street, setStreet] = useState('')
+    const [Suburb, setSuburb] = useState('')
+    const [city, setCity] = useState('')
+    const [Province, setProvince] = useState('')
+    const [Country, setCountry] = useState('')
+    const [PostalCode, setPostalCode] = useState('')
+
+  const fullAddress = `${Street}, ${Suburb}, ${city}, ${Province}, South Africa`;
+
+
+  
 
   return (
     <View style={styles.container2}>
-      <Text></Text>
-      <View className='Flex-1 justify-center items-center'>
-        <TextInput
-        placeholder='Residence Type e.g Home/work'
-        editable
-        value={inputValue}
-        onChangeText={setInputValue}
-        multiline
-        numberOfLines={4}
-        maxLength={40}
-        style={styles.textInput}/>
-      </View>
-
-      <Text></Text>
+<Text></Text>
       <View className='Flex-1 justify-center items-center'>
         <TextInput
         placeholder='Street Address'
         editable
+        value={Street}
+        onChangeText={setStreet}
         multiline
-        numberOfLines={4}
+        numberOfLines={2}
         maxLength={40}
         style={styles.textInput}/>
       </View>
@@ -48,8 +63,10 @@ const router = useRouter();
         <TextInput
         placeholder='Suburb'
         editable
+        value={Suburb}
+        onChangeText={setSuburb}
         multiline
-        numberOfLines={4}
+        numberOfLines={1}
         maxLength={40}
         style={styles.textInput}/>
       </View>
@@ -59,8 +76,10 @@ const router = useRouter();
         <TextInput
         placeholder='City'
         editable
+        value={city}
+        onChangeText={setCity}
         multiline
-        numberOfLines={4}
+        numberOfLines={1}
         maxLength={40}
         style={styles.textInput}/>
       </View>
@@ -69,9 +88,11 @@ const router = useRouter();
         <TextInput
         placeholder='Province'
         editable
+        value={Province}
+        onChangeText={setProvince}
         multiline
-        numberOfLines={4}
-        maxLength={40}
+        numberOfLines={1}
+        maxLength={25}
         style={styles.textInput}/>
       </View>
       <Text></Text>
@@ -79,15 +100,31 @@ const router = useRouter();
         <TextInput
         placeholder='South Africa'
         multiline
-        numberOfLines={4}
-        maxLength={40}
+        value={Country}
+        onChangeText={setCountry}
+        numberOfLines={1}
+        maxLength={12}
+        style={styles.textInput}/>
+      </View>
+        <Text></Text>
+      <View className='Flex-2 justify-center items-center'>
+        <TextInput
+        placeholder='Postal Code'
+        editable
+        value={PostalCode}
+        onChangeText={setPostalCode}
+        multiline
+        numberOfLines={1}
+        maxLength={4}
         style={styles.textInput}/>
       </View>
       <View>
         <Text></Text>
-      </View>
-      
-      <TouchableOpacity onPress={handleButtonClick} style={styles.button}>
+      </View>      
+      <TouchableOpacity  onPress={() => {
+    handleButtonClick();  
+    handleConfirm();      
+  }} style={styles.button}>
         <Text style={styles.buttonStyleTextConfirm}>Add Address</Text>
       </TouchableOpacity>
 
@@ -101,9 +138,9 @@ const router = useRouter();
             <Text>Address Added</Text>
             
             
-            <TouchableOpacity onPress={handleCloseModal} style={styles.button}>
-              <Entypo name="thumbs-up" size={24} color="black" />
-            </TouchableOpacity>
+            {/* <TouchableOpacity onPress={handleCloseModal} style={styles.button}>
+              <Entypo name="thumbs-up" size={24} color="white" />
+             </TouchableOpacity> */}
             
           </View>
         </View>
