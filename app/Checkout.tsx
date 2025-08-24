@@ -10,6 +10,9 @@ import MapView, { Marker, Region } from 'react-native-maps';
 import handleAddressSearch from './AddressBar';
 import RadioButton from './RadioButton';
 
+
+
+
 export default function Checkout() {
 
   const [location, setLocation] = useState<Location.LocationObject | null>(null);
