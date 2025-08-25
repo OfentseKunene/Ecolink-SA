@@ -64,7 +64,7 @@ const PaymentDetails = `${Name}, ${CardNumber}, ${CVV}, ${ExpiryDate}, ${cards}`
     };
   const [text, setText] = useState('');
   return (
-    <View className="Flex-1 justify-center">
+    <View style={styles.container2}>
       <View style={styles.container}>
         {options.map((option) => (
           <RadioButton

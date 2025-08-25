@@ -46,7 +46,7 @@ const handleConfirm = () => {
   return (
     <View style={styles.container2}>
 <Text></Text>
-      <View className='Flex-1 justify-center items-center'>
+      <View >
         <TextInput
         placeholder='Street Address'
         editable
@@ -59,7 +59,7 @@ const handleConfirm = () => {
       </View>
       <Text></Text>
       
-      <View className='Flex-1 justify-center items-center'>
+      <View>
         <TextInput
         placeholder='Suburb'
         editable
@@ -72,7 +72,7 @@ const handleConfirm = () => {
       </View>
        <Text></Text>
 
-      <View className='Flex-2 justify-center items-center'>
+      <View>
         <TextInput
         placeholder='City'
         editable
@@ -84,7 +84,7 @@ const handleConfirm = () => {
         style={styles.textInput}/>
       </View>
       <Text></Text>
-      <View className='Flex-2 justify-center items-center'>
+      <View>
         <TextInput
         placeholder='Province'
         editable
@@ -96,7 +96,7 @@ const handleConfirm = () => {
         style={styles.textInput}/>
       </View>
       <Text></Text>
-      <View className='Flex-2 justify-center items-center'>
+      <View>
         <TextInput
         placeholder='South Africa'
         multiline
@@ -107,7 +107,7 @@ const handleConfirm = () => {
         style={styles.textInput}/>
       </View>
         <Text></Text>
-      <View className='Flex-2 justify-center items-center'>
+      <View>
         <TextInput
         placeholder='Postal Code'
         editable
